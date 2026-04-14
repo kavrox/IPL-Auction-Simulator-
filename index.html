@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPL Auction 2025 - Bid for Your Dream Team!</title>
+  <meta name="description"
+    content="Play the IPL Auction game! Pick a team, bid on cricket stars, and build your squad." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- PAGE 1: HOME -->
+  <div id="page-home" class="page active">
+    <div class="home-header">
+      <span class="logo-text">🏏 IPL Auction 2025</span>
+    </div>
+    <div class="home-hero">
+      <div class="hero-badge">OFFICIAL SIMULATOR</div>
+      <h1 class="hero-title">Welcome to the<br><span class="highlight-text">IPL Auction!</span></h1>
+      <p class="hero-desc">Pick your franchise, bid on the best players in the world, and build the greatest cricket
+        team of all time!</p>
+      <div class="home-buttons">
+        <button class="btn-main" id="btn-play">🎮 Start Playing!</button>
+        <button class="btn-secondary" id="btn-howto">❓ How to Play</button>
+      </div>
+    </div>
+    <div class="home-teams-preview">
+      <div class="team-logo">🦁 CSK</div>
+      <div class="team-logo">🔵 MI</div>
+      <div class="team-logo">🔴 RCB</div>
+      <div class="team-logo">💜 KKR</div>
+      <div class="team-logo">🟠 SRH</div>
+      <div class="team-logo">💙 DC</div>
+    </div>
+
+    <!-- How to play popup -->
+    <div id="howto-popup" class="popup-overlay" style="display:none">
+      <div class="popup-box">
+        <h3>📋 How to Play</h3>
+        <ul class="howto-list">
+          <li>🎯 Choose your IPL franchise</li>
+          <li>💰 You have ₹100 Crore to spend</li>
+          <li>🏏 Players come up one by one</li>
+          <li>📣 Click "Place Bid" to bid on a player</li>
+          <li>🤖 AI teams will also bid against you</li>
+          <li>⏱️ 30 seconds to bid before timer runs out</li>
+          <li>🏆 Build the best squad you can!</li>
+        </ul>
+        <button class="btn-main" id="close-howto">Got it! Let's go →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: SETUP -->
+  <div id="page-setup" class="page">
+    <div class="page-header">
+      <button class="back-btn" id="back-home">← Back</button>
+      <h2>Setup Your Team</h2>
+    </div>
+    <div class="setup-body">
+      <div class="setup-card">
+        <label class="field-label">Your Name</label>
+        <input type="text" id="manager-name" placeholder="Type your name here..." maxlength="20" class="text-input" />
+      </div>
+
+      <div class="setup-card">
+        <label class="field-label">Pick Your Franchise</label>
+        <div class="team-picker" id="team-picker">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <div class="setup-card">
+        <label class="field-label">Starting Budget</label>
+        <div class="budget-row">
+          <button class="budget-chip active" data-budget="100">₹100 Crore</button>
+          <button class="budget-chip" data-budget="120">₹120 Crore</button>
+          <button class="budget-chip" data-budget="150">₹150 Crore</button>
+        </div>
+      </div>
+
+      <button class="btn-main full-width" id="btn-go">Let's Auction! →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3: AUCTION -->
+  <div id="page-auction" class="page">
+    <div class="auction-top-bar">
+      <div class="atb-brand">🏏 IPL Auction</div>
+      <div class="atb-info" id="atb-player-count">Player 1 of 20</div>
+      <div class="atb-budget">
+        <small>Your Budget</small>
+        <strong id="my-budget-display">₹100 Cr</strong>
+      </div>
+    </div>
+
+    <div class="auction-main">
+
+      <!-- Left column: bid log -->
+      <div class="left-col">
+        <div class="col-title">📢 Bid Activity</div>
+        <div class="bid-log" id="bid-log">
+          <p class="log-empty">Waiting for auction to start...</p>
+        </div>
+      </div>
+
+      <!-- Middle column: player + bid controls -->
+      <div class="mid-col">
+        <!-- Player Card -->
+        <div class="player-card" id="player-card">
+          <div class="pc-badges">
+            <span class="pc-role" id="pc-role">BAT</span>
+            <span class="pc-flag" id="pc-flag">🇮🇳</span>
+          </div>
+          <!-- PLAYER PHOTO - the fun part! -->
+          <div class="pc-photo-wrap">
+            <img id="pc-photo" src="" alt="Player photo" class="pc-photo"
+              onerror="this.style.display='none'; document.getElementById('pc-emoji-fallback').style.display='block'" />
+            <div id="pc-emoji-fallback" class="pc-emoji-fallback" style="display:none">🏏</div>
+          </div>
+          <div class="pc-name" id="pc-name">Loading player...</div>
+          <div class="pc-sub" id="pc-sub">Right-hand Bat</div>
+          <div class="pc-stats" id="pc-stats">
+            <div class="pc-stat"><span class="psv" id="stat-m">-</span><span class="psl">Matches</span></div>
+            <div class="pc-stat"><span class="psv" id="stat-a">-</span><span class="psl">Avg/Econ</span></div>
+            <div class="pc-stat"><span class="psv" id="stat-s">-</span><span class="psl">Strike Rate</span></div>
+          </div>
+          <div class="pc-base">Base Price: <strong id="pc-base">₹20L</strong></div>
+        </div>
+
+        <!-- Bid controls -->
+        <div class="bid-controls-box">
+          <div class="curr-bid-box">
+            <p class="cbb-label">Current Highest Bid</p>
+            <p class="cbb-amount" id="curr-bid-amt">₹20L</p>
+            <p class="cbb-bidder" id="curr-bidder">No bids yet - be the first!</p>
+          </div>
+
+          <div class="timer-wrap">
+            <svg viewBox="0 0 56 56" class="timer-svg">
+              <circle cx="28" cy="28" r="24" class="t-bg" />
+              <circle cx="28" cy="28" r="24" class="t-fg" id="t-fg" stroke-dasharray="150.8" stroke-dashoffset="0" />
+            </svg>
+            <span class="timer-num" id="timer-num">30</span>
+          </div>
+
+          <div class="bid-btns">
+            <div class="quick-row">
+              <button class="qbid-btn" id="qb-min">+Min</button>
+              <button class="qbid-btn" id="qb-10">+10%</button>
+              <button class="qbid-btn" id="qb-25">+25%</button>
+            </div>
+            <button class="big-bid-btn" id="btn-bid">🔨 Place Bid!</button>
+            <button class="pass-bid-btn" id="btn-pass">Skip this player</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: my squad + rivals -->
+      <div class="right-col">
+        <div class="my-squad-box">
+          <div class="col-title">⭐ My Players (<span id="squad-count">0</span>)</div>
+          <div class="squad-scroll" id="squad-list">
+            <p class="log-empty">No players yet!</p>
+          </div>
+        </div>
+        <div class="rivals-box">
+          <div class="col-title">🤖 Other Teams</div>
+          <div class="rivals-scroll" id="rivals-list">
+            <!-- filled by JS -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SOLD overlay -->
+    <div class="sold-overlay" id="sold-overlay" style="display:none">
+      <div class="sold-box" id="sold-box-text">🔨 SOLD!</div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: RESULTS -->
+  <div id="page-results" class="page">
+    <div class="results-wrap">
+      <div class="results-top">
+        <div class="trophys">🏆</div>
+        <h2 class="results-title">Auction Done!</h2>
+        <p class="results-team" id="res-team-name">Team Name</p>
+      </div>
+
+      <div class="results-stats">
+        <div class="rstat">
+          <div class="rstat-val" id="res-count">0</div>
+          <div class="rstat-lbl">Players Bought</div>
+        </div>
+        <div class="rstat">
+          <div class="rstat-val" id="res-spent">₹0</div>
+          <div class="rstat-lbl">Total Spent</div>
+        </div>
+        <div class="rstat">
+          <div class="rstat-val" id="res-left">₹0</div>
+          <div class="rstat-lbl">Budget Left</div>
+        </div>
+      </div>
+
+      <div class="final-team-grid" id="final-team-grid">
+        <!-- filled by JS -->
+      </div>
+
+      <button class="btn-main" id="btn-again">🔄 Play Again</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
