@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPL Auction 2025 — Build Your Dream Team</title>
+    <meta name="description"
+        content="Play the IPL Auction simulator. Pick a team, bid on cricket stars, and build your squad." />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- PAGE 4: RESULTS -->
+    <div id="page-results" class="page active">
+        <div class="results-wrap">
+            <div class="results-top">
+                <span class="trophys"></span>
+                <h2 class="results-title">Auction Over!</h2>
+                <p class="results-team" id="res-team-name">Team Name</p>
+            </div>
+
+            <div class="results-stats">
+                <div class="rstat">
+                    <div class="rstat-val" id="res-count">0</div>
+                    <div class="rstat-lbl">Players Bought</div>
+                </div>
+                <div class="rstat">
+                    <div class="rstat-val" id="res-spent">₹0</div>
+                    <div class="rstat-lbl">Total Spent</div>
+                </div>
+                <div class="rstat">
+                    <div class="rstat-val" id="res-left">₹0</div>
+                    <div class="rstat-lbl">Budget Left</div>
+                </div>
+            </div>
+
+            <div class="final-team-grid" id="final-team-grid">
+                <!-- filled by JS -->
+            </div>
+            <p class="results-team" id="res-team-name" style="color: rgb(61, 219, 168)" style="font-weight: bold;"> Well Done. Seems like a strong team!</p>
+            <button class="btn-main" id="btn-again">🔄 Play Again</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

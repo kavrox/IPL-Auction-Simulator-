@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPL Auction 2025 — Build Your Dream Team</title>
+    <meta name="description"
+        content="Play the IPL Auction simulator. Pick a team, bid on cricket stars, and build your squad." />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- PAGE 2: SETUP -->
+    <div id="page-setup" class="page active">
+        <div class="page-header">
+            <button class="back-btn" id="back-home">← Back</button>
+            <h2>Setup Your Team</h2>
+        </div>
+        <div class="setup-body">
+            <div class="setup-card">
+                <label class="field-label" for="manager-name">Your Name</label>
+                <input type="text" id="manager-name" placeholder="Type your name here..." maxlength="20"
+                    class="text-input" autocomplete="off" />
+            </div>
+
+            <div class="setup-card">
+                <label class="field-label">Pick Your Franchise</label>
+                <div class="team-picker" id="team-picker">
+                    <!-- filled by JS -->
+                </div>
+            </div>
+
+            <div class="setup-card">
+                <label class="field-label">Starting Budget</label>
+                <div class="budget-row">
+                    <button class="budget-chip active" data-budget="100">₹100 Crore</button>
+                    <button class="budget-chip" data-budget="120">₹120 Crore</button>
+                    <button class="budget-chip" data-budget="150">₹150 Crore</button>
+                </div>
+            </div>
+
+            <button class="btn-main full-width" id="btn-go">Let's Auction! →</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

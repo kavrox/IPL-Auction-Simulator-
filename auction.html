@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPL Auction 2025 — Build Your Dream Team</title>
+    <meta name="description"
+        content="Play the IPL Auction simulator. Pick a team, bid on cricket stars, and build your squad." />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- PAGE 3: AUCTION -->
+    <div id="page-auction" class="page active">
+        <div class="auction-top-bar">
+            <div class="atb-brand">2026 IPL Auction Simulator</div>
+            <div class="atb-info" id="atb-player-count">Player 1 of 20</div>
+            <div class="atb-budget">
+                <small>Your Budget</small>
+                <strong id="my-budget-display">₹100 Cr</strong>
+            </div>
+        </div>
+
+        <div class="auction-main">
+
+            <!-- Left column: bid log -->
+            <div class="left-col">
+                <div class="col-title">Bid Activity</div>
+                <div class="bid-log" id="bid-log">
+                    <p class="log-empty">Waiting for auction to start...</p>
+                </div>
+            </div>
+
+            <!-- Middle column: player + bid controls -->
+            <div class="mid-col">
+                <!-- Player Card -->
+                <div class="player-card" id="player-card">
+                    <div class="pc-badges">
+                        <span class="pc-role" id="pc-role">BAT</span>
+                        <span class="pc-flag" id="pc-flag"></span>
+                    </div>
+                    <div class="pc-photo-wrap">
+                        <img id="pc-photo" src="" alt="Player photo" class="pc-photo"
+                            onerror="this.style.display='none'; document.getElementById('pc-emoji-fallback').style.display='block'" />
+                        <div id="pc-emoji-fallback" class="pc-emoji-fallback" style="display:none">P</div>
+                    </div>
+                    <div class="pc-name" id="pc-name">Loading player...</div>
+                    <div class="pc-sub" id="pc-sub">Right-hand Bat</div>
+                    <div class="pc-stats" id="pc-stats">
+                        <div class="pc-stat"><span class="psv" id="stat-m">-</span><span class="psl">Matches</span>
+                        </div>
+                        <div class="pc-stat"><span class="psv" id="stat-a">-</span><span class="psl">Avg/Econ</span>
+                        </div>
+                        <div class="pc-stat"><span class="psv" id="stat-s">-</span><span class="psl">Strike Rate</span>
+                        </div>
+                    </div>
+                    <div class="pc-base">Base Price: <strong id="pc-base">₹20L</strong></div>
+                </div>
+
+                <!-- Bid controls -->
+                <div class="bid-controls-box">
+                    <div class="curr-bid-box">
+                        <p class="cbb-label">Current Highest Bid</p>
+                        <p class="cbb-amount" id="curr-bid-amt">₹20L</p>
+                        <p class="cbb-bidder" id="curr-bidder">No bids yet — be the first!</p>
+                    </div>
+
+                    <div class="timer-wrap">
+                        <svg viewBox="0 0 56 56" class="timer-svg" aria-hidden="true">
+                            <circle cx="28" cy="28" r="24" class="t-bg" />
+                            <circle cx="28" cy="28" r="24" class="t-fg" id="t-fg" stroke-dasharray="150.8"
+                                stroke-dashoffset="0" />
+                        </svg>
+                        <span class="timer-num" id="timer-num">30</span>
+                    </div>
+
+                    <div class="bid-btns">
+                        <div class="quick-row">
+                            <button class="qbid-btn" id="qb-min">+Min</button>
+                            <button class="qbid-btn" id="qb-10">+10%</button>
+                            <button class="qbid-btn" id="qb-25">+25%</button>
+                        </div>
+                        <button class="big-bid-btn" id="btn-bid">Place Bid!</button>
+                        <button class="pass-bid-btn" id="btn-pass">Skip this player</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right column: my squad + rivals -->
+            <div class="right-col">
+                <div class="my-squad-box">
+                    <div class="col-title">YOUR SQUAD (<span id="squad-count">0</span>)</div>
+                    <div class="squad-scroll" id="squad-list">
+                        <p class="log-empty">No players yet!</p>
+                    </div>
+                </div>
+                <div class="rivals-box">
+                    <div class="col-title">Other Teams' Budget</div>
+                    <div class="rivals-scroll" id="rivals-list">
+                        <!-- filled by JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SOLD overlay -->
+        <div class="sold-overlay" id="sold-overlay" style="display:none">
+            <div class="sold-box" id="sold-box-text">SOLD!</div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
